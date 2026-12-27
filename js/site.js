@@ -64,6 +64,7 @@
             <a href="models.html" data-i18n="navModels" ${page === "models" || page === "model" ? 'aria-current="page"' : ""}>Models</a>
             <a href="delivery.html" data-i18n="navDelivery" ${page === "delivery" ? 'aria-current="page"' : ""}>Delivery cases</a>
             <a href="process.html" data-i18n="navProcess" ${page === "process" ? 'aria-current="page"' : ""}>Process</a>
+            <a href="port.html" data-i18n="navPort" ${page === "port" ? 'aria-current="page"' : ""}>Port &amp; Logistics</a>
             <a href="inquiry.html" data-i18n="navInquiry" ${page === "inquiry" ? 'aria-current="page"' : ""}>Inquiry</a>
             <div class="lang" role="group" aria-label="Language">
               <button type="button" data-lang="en">EN</button>
@@ -84,6 +85,7 @@
           <p><strong data-i18n="footerBrand">WOYO Motors</strong></p>
           <p data-i18n="footerLegal"></p>
           <p data-i18n="footerPhotos"></p>
+          <p><a href="port.html" data-i18n="navPort">Port &amp; Logistics</a></p>
         </div>
       </footer>`;
   }
@@ -285,7 +287,20 @@
     }[ch]));
   }
 
+  let inquirySeen = false;
+
+  function markInquirySeen() {
+    inquirySeen = true;
+    try { sessionStorage.setItem(SEEN_KEY, "1"); } catch (err) {}
+  }
+
+  function hasSeenInquiry() {
+    if (inquirySeen) return true;
+    try { return Boolean(sessionStorage.getItem(SEEN_KEY)); } catch (err) { return false; }
+  }
+
   function openInquiry(model) {
+    markInquirySeen();
     const modalEl = document.querySelector("[data-modal]");
     modalEl.classList.add("open");
     const field = modalEl.querySelector('input[name="models"]');
@@ -294,8 +309,9 @@
   }
 
   function closeInquiry() {
-    document.querySelector("[data-modal]").classList.remove("open");
-    sessionStorage.setItem(SEEN_KEY, "1");
+    const modalEl = document.querySelector("[data-modal]");
+    if (modalEl.classList.contains("open")) markInquirySeen();
+    modalEl.classList.remove("open");
   }
 
   function bindForms() {
@@ -364,7 +380,19 @@
   bindForms();
   renderPage();
 
-  if (!sessionStorage.getItem(SEEN_KEY) && document.body.dataset.page !== "inquiry") {
-    setTimeout(() => openInquiry(""), 400);
+  if (document.body.dataset.page !== "inquiry" && !hasSeenInquiry()) {
+    const onInquiryScroll = () => {
+      if (hasSeenInquiry()) {
+        window.removeEventListener("scroll", onInquiryScroll);
+        return;
+      }
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable <= 0 || window.scrollY <= 0) return;
+      if (window.scrollY / scrollable >= 0.78) {
+        window.removeEventListener("scroll", onInquiryScroll);
+        openInquiry("");
+      }
+    };
+    window.addEventListener("scroll", onInquiryScroll, { passive: true });
   }
 })();
