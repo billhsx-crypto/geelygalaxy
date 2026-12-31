@@ -11,7 +11,7 @@ const EMAIL = "info@woyomotors.com";
 const PHONE_DISPLAY = "+86 153 9614 1688";
 const PHONE_TEL = "+86-153-9614-1688";
 const WA = "https://wa.me/8615396141688";
-const ASSET_V = "20261231-seo";
+const ASSET_V = "20261231-price";
 const LASTMOD = "2026-12-31";
 const FEATURED = [
   "coolray",
@@ -93,6 +93,72 @@ function escapeHtml(value) {
 
 function familyLabel(family) {
   return FAMILY_LABEL[family] || "Geely";
+}
+
+function hasPrice(model) {
+  return Number.isFinite(model.priceMin) && Number.isFinite(model.priceMax);
+}
+
+function formatUsd(amount) {
+  return "$" + Number(amount).toLocaleString("en-US");
+}
+
+function priceLabel(model) {
+  if (!hasPrice(model)) return "Price on request";
+  const term = model.priceTerm || "FCA Nansha";
+  if (model.priceMin === model.priceMax) return formatUsd(model.priceMin) + " " + term;
+  return formatUsd(model.priceMin) + " – " + formatUsd(model.priceMax) + " " + term;
+}
+
+function priceAmountLabel(model) {
+  if (!hasPrice(model)) return "Price on request";
+  if (model.priceMin === model.priceMax) return formatUsd(model.priceMin);
+  return formatUsd(model.priceMin) + " – " + formatUsd(model.priceMax);
+}
+
+function priceMetaSnippet(model) {
+  if (!hasPrice(model)) return "";
+  if (model.priceMin === model.priceMax) {
+    return " Wholesale reference " + formatUsd(model.priceMin) + " USD FCA Nansha.";
+  }
+  return " Wholesale reference " + formatUsd(model.priceMin) + " – " + formatUsd(model.priceMax) + " USD FCA Nansha.";
+}
+
+function productOffer(model, canonical) {
+  if (!hasPrice(model)) return null;
+  if (model.priceMin === model.priceMax) {
+    return {
+      "@type": "Offer",
+      priceCurrency: model.priceCurrency || "USD",
+      price: String(model.priceMin),
+      url: canonical
+    };
+  }
+  return {
+    "@type": "AggregateOffer",
+    priceCurrency: model.priceCurrency || "USD",
+    lowPrice: String(model.priceMin),
+    highPrice: String(model.priceMax),
+    url: canonical
+  };
+}
+
+function cardPriceHtml(model) {
+  if (!hasPrice(model)) {
+    return `            <p class="card-price" data-i18n="priceOnRequest">Price on request</p>`;
+  }
+  return `            <p class="card-price">${escapeHtml(priceLabel(model))}</p>`;
+}
+
+function modelPriceHtml(model) {
+  if (!hasPrice(model)) {
+    return `          <p class="model-price" data-i18n="priceOnRequest">Price on request</p>`;
+  }
+  return `          <div class="model-price">
+            <p class="model-price-amount">${escapeHtml(priceAmountLabel(model))}</p>
+            <p class="model-price-term">USD · FCA Nansha</p>
+            <p class="note" data-i18n="priceNote">Wholesale reference price. Final wholesale quote depends on trim, quantity, and destination port.</p>
+          </div>`;
 }
 
 function captionFor(photo) {
@@ -225,6 +291,7 @@ function cardHtml(model) {
           <div class="card-body">
             <p class="meta">${escapeHtml(family)}</p>
             <h3>${escapeHtml(model.en)}</h3>
+${cardPriceHtml(model)}
             <p class="caption" data-i18n="captionCatalog">Model photography sourced from Autohome or the official gallery; not a WOYO delivery photo.</p>
             <div class="card-actions">
               <a class="ghost" href="/models/${escapeHtml(model.slug)}/" data-i18n="viewModel">View model</a>
@@ -245,7 +312,7 @@ function modelPageHtml(catalog, model) {
   const hero = model.photos.find((p) => p.kind === "catalog" && p.angle === "front45") || model.photos[0];
   const heroSize = imageSize(hero.src);
   const title = model.en + " wholesale · WOYO Motors";
-  const description = model.en + " (" + model.cn + ") is listed in the WOYO Motors " + family + " wholesale catalog for overseas dealers. Catalog photos are model photography, not WOYO delivery photos. Request specifications and a quote by email or WhatsApp.";
+  const description = model.en + " (" + model.cn + ") is listed in the WOYO Motors " + family + " wholesale catalog for overseas dealers." + priceMetaSnippet(model) + " Catalog photos are model photography, not WOYO delivery photos. Request specifications and a quote by email or WhatsApp.";
   const canonical = modelUrl(model.slug);
   const image = absUrl(model.card);
   const inquireText = "Hello WOYO Motors, I would like to inquire about wholesale supply of " + model.en + ".";
@@ -268,9 +335,24 @@ function modelPageHtml(catalog, model) {
             <div class="card-body">
               <p class="meta">${escapeHtml(familyLabel(item.family))}</p>
               <h3><a href="/models/${escapeHtml(item.slug)}/">${escapeHtml(item.en)}</a></h3>
+${cardPriceHtml(item)}
             </div>
           </article>`;
   }).join("\n");
+
+  const offer = productOffer(model, canonical);
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: model.en,
+    alternateName: model.cn,
+    brand: { "@type": "Brand", name: family },
+    image: image,
+    url: canonical,
+    description: description,
+    category: family + " wholesale vehicle"
+  };
+  if (offer) productLd.offers = offer;
 
   const jsonLd = [
     {
@@ -283,17 +365,7 @@ function modelPageHtml(catalog, model) {
       url: canonical,
       description: description
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: model.en,
-      alternateName: model.cn,
-      brand: { "@type": "Brand", name: family },
-      image: image,
-      url: canonical,
-      description: description,
-      category: family + " wholesale vehicle"
-    },
+    productLd,
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -323,6 +395,7 @@ function modelPageHtml(catalog, model) {
           <p class="kicker">${escapeHtml(family)} · WOYO Motors wholesale</p>
           <h1>${escapeHtml(model.en)}</h1>
           <p class="lead">${escapeHtml(model.cn)} · ${escapeHtml(family)} series catalog listing for overseas wholesale inquiry.</p>
+${modelPriceHtml(model)}
           <p class="banner">${escapeHtml(captionFor(hero))}</p>
           <p class="note" data-i18n="photoGap">WOYO delivery photos are currently available for Galaxy Xingyao 6 and Galaxy Xingyao 8 only.</p>
           <div class="hero-actions">
@@ -387,14 +460,19 @@ ${body}
 
 function writeLlms(catalog) {
   const modelLines = catalog.models.map((model) => {
-    return "- [" + model.en + " (" + model.cn + ", " + familyLabel(model.family) + ")](" + modelUrl(model.slug) + ")";
+    const price = hasPrice(model) ? " — " + priceAmountLabel(model) + " USD, FCA Nansha" : " — Price on request";
+    return "- [" + model.en + " (" + model.cn + ", " + familyLabel(model.family) + ")](" + modelUrl(model.slug) + ")" + price;
+  }).join("\n");
+
+  const pricedLines = catalog.models.filter(hasPrice).map((model) => {
+    return "- " + model.en + " (" + model.cn + "): " + priceAmountLabel(model) + " USD, FCA Nansha";
   }).join("\n");
 
   const text = `# WOYO Motors
 
 > Independent China vehicle export wholesaler for Geely, Galaxy, and Maple models. This website is not Geely's official website.
 
-WOYO Motors publishes a dealer catalog of Geely, Galaxy, and Maple models for overseas wholesale buyers. Prices, stock, configuration, and shipping terms are confirmed only after inquiry. Catalog photos are model photography, not WOYO delivery photos. WOYO-own showroom delivery photos currently cover Galaxy Xingyao 6 and Galaxy Xingyao 8 only. Port photos show a mixed-brand export yard at Guangzhou Port / Nansha Jinyang Terminal, including vessel CHANG FA LONG; they are not a Geely-only lot.
+WOYO Motors publishes a dealer catalog of Geely, Galaxy, and Maple models for overseas wholesale buyers. Seven models list verified wholesale reference prices in USD, FCA Nansha. The other 21 catalog models are priced on request. Final wholesale quotes depend on trim, quantity, and destination port. Stock, configuration, and shipping terms are confirmed after inquiry. Catalog photos are model photography, not WOYO delivery photos. WOYO-own showroom delivery photos currently cover Galaxy Xingyao 6 and Galaxy Xingyao 8 only. Port photos show a mixed-brand export yard at Guangzhou Port / Nansha Jinyang Terminal, including vessel CHANG FA LONG; they are not a Geely-only lot.
 
 ## Contact
 
@@ -421,6 +499,14 @@ WOYO Motors publishes a dealer catalog of Geely, Galaxy, and Maple models for ov
 3. Export preparation: vehicles and documents are prepared for export after the dealer confirms the inquiry.
 4. Port loading: loading uses the Guangzhou Port / Nansha mixed-brand export yard and ro-ro chain shown on this site.
 5. Handover record: where WOYO has showroom handover photos, they are shown as delivery cases. Other models currently have catalog photography only.
+
+## Wholesale reference prices
+
+Verified wholesale reference prices in USD, FCA Nansha. Final wholesale quotes depend on trim, quantity, and destination port.
+
+${pricedLines}
+
+The other 21 catalog models are priced on request.
 
 ## Model catalog
 
@@ -464,6 +550,22 @@ function main() {
   const catalog = loadCatalog();
   if (catalog.models.length !== 28) {
     throw new Error("Expected 28 catalog models, found " + catalog.models.length);
+  }
+  const priced = catalog.models.filter(hasPrice);
+  if (priced.length !== 7) {
+    throw new Error("Expected 7 priced models, found " + priced.length);
+  }
+  for (const model of catalog.models) {
+    if (hasPrice(model)) {
+      if (model.priceCurrency !== "USD" || model.priceTerm !== "FCA Nansha") {
+        throw new Error(model.slug + " priced model must use USD and FCA Nansha");
+      }
+      if (model.priceMin > model.priceMax) {
+        throw new Error(model.slug + " priceMin is greater than priceMax");
+      }
+    } else if (model.priceMin != null || model.priceMax != null) {
+      throw new Error(model.slug + " has incomplete price fields");
+    }
   }
 
   const modelsDir = path.join(ROOT, "models");

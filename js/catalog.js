@@ -50,7 +50,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "3788",
@@ -84,7 +88,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "4701",
@@ -118,7 +126,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": 9700,
+      "priceMax": 11000,
+      "priceCurrency": "USD",
+      "priceTerm": "FCA Nansha"
     },
     {
       "id": "4813",
@@ -152,7 +164,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "5273",
@@ -186,7 +202,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "6004",
@@ -220,7 +240,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": 17000,
+      "priceMax": 18800,
+      "priceCurrency": "USD",
+      "priceTerm": "FCA Nansha"
     },
     {
       "id": "6814",
@@ -254,7 +278,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": 15700,
+      "priceMax": 15700,
+      "priceCurrency": "USD",
+      "priceTerm": "FCA Nansha"
     },
     {
       "id": "6924",
@@ -288,7 +316,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "6978",
@@ -322,7 +354,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": 10200,
+      "priceMax": 10200,
+      "priceCurrency": "USD",
+      "priceTerm": "FCA Nansha"
     },
     {
       "id": "7165",
@@ -391,7 +427,11 @@ window.WOYO_CATALOG = {
           "angle": "rear45",
           "kind": "joycar"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "7170",
@@ -425,7 +465,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "7437",
@@ -459,7 +503,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "7650",
@@ -493,7 +541,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": 16000,
+      "priceMax": 16700,
+      "priceCurrency": "USD",
+      "priceTerm": "FCA Nansha"
     },
     {
       "id": "7806",
@@ -587,7 +639,11 @@ window.WOYO_CATALOG = {
           "angle": "ex2",
           "kind": "joycar"
         }
-      ]
+      ],
+      "priceMin": 11100,
+      "priceMax": 12000,
+      "priceCurrency": "USD",
+      "priceTerm": "FCA Nansha"
     },
     {
       "id": "7864",
@@ -621,7 +677,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": 15000,
+      "priceMax": 17000,
+      "priceCurrency": "USD",
+      "priceTerm": "FCA Nansha"
     },
     {
       "id": "7903",
@@ -655,7 +715,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8042",
@@ -689,7 +753,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8131",
@@ -763,7 +831,11 @@ window.WOYO_CATALOG = {
           "angle": "lifestyle",
           "kind": "joycar"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8158",
@@ -797,7 +869,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8191",
@@ -831,7 +907,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8211",
@@ -910,7 +990,11 @@ window.WOYO_CATALOG = {
           "angle": "detail",
           "kind": "joycar"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8313",
@@ -944,7 +1028,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8436",
@@ -978,7 +1066,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8466",
@@ -1037,7 +1129,11 @@ window.WOYO_CATALOG = {
           "angle": "rear45",
           "kind": "joycar"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8536",
@@ -1071,7 +1167,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8544",
@@ -1105,7 +1205,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8658",
@@ -1139,7 +1243,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     },
     {
       "id": "8666",
@@ -1173,7 +1281,11 @@ window.WOYO_CATALOG = {
           "kind": "catalog",
           "source": "Autohome"
         }
-      ]
+      ],
+      "priceMin": null,
+      "priceMax": null,
+      "priceCurrency": null,
+      "priceTerm": null
     }
   ]
 };

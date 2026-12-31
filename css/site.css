@@ -173,7 +173,35 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0 0 12px; }
 .card h3 { margin: 0; font-size: 1.15rem; }
 .meta { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .card .caption { margin: 0; }
+.card-price {
+  margin: 0;
+  color: var(--gold-2);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
 .card-actions { margin-top: auto; display: flex; gap: 8px; }
+.model-price {
+  margin: 14px 0 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--bg-3);
+}
+.model-price-amount {
+  margin: 0;
+  color: var(--gold-2);
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.model-price-term {
+  margin: 4px 0 8px;
+  color: var(--gold);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.model-price .note { margin: 0; }
 
 .wall {
   display: grid;

@@ -20,7 +20,7 @@ window.WOYO_I18N = {
     browseModels: "Browse models",
     heroPortNote: "Nansha and dock photos show a mixed-brand export yard at Guangzhou Port. They are not a Geely-only lot.",
     featuredTitle: "Wholesale catalog",
-    featuredLead: "Overseas dealers can review model photography and send a wholesale inquiry. Prices, stock, and shipping terms are confirmed only after inquiry.",
+    featuredLead: "Overseas dealers can review model photography and send a wholesale inquiry. Seven models list verified USD FCA Nansha wholesale reference prices. Other models are priced on request. Final quotes depend on trim, quantity, and destination port.",
     viewAll: "View all models",
     deliveryTitle: "Geely delivery cases",
     deliveryLead: "WOYO-own showroom photos currently cover Galaxy Xingyao 6 handover and Galaxy Xingyao 8 showroom views.",
@@ -32,7 +32,7 @@ window.WOYO_I18N = {
     ctaLead: "Send the inquiry by email or WhatsApp. Prices, stock, and shipping terms are confirmed after inquiry.",
     openInquiry: "Open inquiry form",
     modelsTitle: "Geely model catalog",
-    modelsLead: "Model names identify vehicles offered for wholesale inquiry. Catalog photos are model photography, not WOYO delivery photos.",
+    modelsLead: "Model names identify vehicles offered for wholesale inquiry. Seven models list verified USD FCA Nansha wholesale reference prices. Other models are priced on request. Catalog photos are model photography, not WOYO delivery photos.",
     filterAll: "All",
     filterGeely: "Geely",
     filterGalaxy: "Galaxy",
@@ -110,7 +110,9 @@ window.WOYO_I18N = {
     angle_ex2: "Library EX2 view",
     angle_lifestyle: "Library lifestyle",
     angle_detail: "Library detail",
-    photoGap: "WOYO delivery photos are currently available for Galaxy Xingyao 6 and Galaxy Xingyao 8 only."
+    photoGap: "WOYO delivery photos are currently available for Galaxy Xingyao 6 and Galaxy Xingyao 8 only.",
+    priceOnRequest: "Price on request",
+    priceNote: "Wholesale reference price. Final wholesale quote depends on trim, quantity, and destination port."
   },
   ru: {
     dir: "ltr",
@@ -133,7 +135,7 @@ window.WOYO_I18N = {
     browseModels: "Смотреть модели",
     heroPortNote: "Фото Наньша и причала показывают смешанную экспортную площадку порта Гуанчжоу. Это не стоянка только автомобилей Geely.",
     featuredTitle: "Оптовый каталог",
-    featuredLead: "Дилеры могут просмотреть фото моделей и отправить оптовый запрос. Цены, наличие и условия поставки подтверждаются только после запроса.",
+    featuredLead: "Дилеры могут просмотреть фото моделей и отправить оптовый запрос. Для семи моделей указаны проверенные оптовые ориентиры в USD на условиях FCA Nansha. Остальные модели — цена по запросу. Итоговая цена зависит от комплектации, количества и порта назначения.",
     viewAll: "Все модели",
     deliveryTitle: "Кейсы выдачи Geely",
     deliveryLead: "Собственные фото WOYO в шоуруме сейчас есть для выдачи Galaxy Xingyao 6 и видов Galaxy Xingyao 8.",
@@ -145,7 +147,7 @@ window.WOYO_I18N = {
     ctaLead: "Отправьте запрос по email или WhatsApp. Цены, наличие и условия поставки подтверждаются после запроса.",
     openInquiry: "Открыть форму запроса",
     modelsTitle: "Каталог моделей Geely",
-    modelsLead: "Названия моделей обозначают автомобили для оптового запроса. Каталожные фото — съёмка модели, не фото выдачи WOYO.",
+    modelsLead: "Названия моделей обозначают автомобили для оптового запроса. Для семи моделей указаны проверенные оптовые ориентиры в USD на условиях FCA Nansha. Остальные модели — цена по запросу. Каталожные фото — съёмка модели, не фото выдачи WOYO.",
     filterAll: "Все",
     filterGeely: "Geely",
     filterGalaxy: "Galaxy",
@@ -223,7 +225,9 @@ window.WOYO_I18N = {
     angle_ex2: "Библиотека EX2",
     angle_lifestyle: "Библиотека lifestyle",
     angle_detail: "Библиотека деталь",
-    photoGap: "Фото выдачи WOYO сейчас есть только для Galaxy Xingyao 6 и Galaxy Xingyao 8."
+    photoGap: "Фото выдачи WOYO сейчас есть только для Galaxy Xingyao 6 и Galaxy Xingyao 8.",
+    priceOnRequest: "Цена по запросу",
+    priceNote: "Оптовый ориентир цены. Итоговая оптовая цена зависит от комплектации, количества и порта назначения."
   },
   es: {
     dir: "ltr",
@@ -246,7 +250,7 @@ window.WOYO_I18N = {
     browseModels: "Ver modelos",
     heroPortNote: "Las fotos de Nansha y del muelle muestran un patio de exportación de varias marcas en Guangzhou Port. No es un lote solo de Geely.",
     featuredTitle: "Catálogo mayorista",
-    featuredLead: "Los distribuidores pueden revisar la fotografía de modelos y enviar una consulta mayorista. Precios, stock y condiciones se confirman solo después de la consulta.",
+    featuredLead: "Los distribuidores pueden revisar la fotografía de modelos y enviar una consulta mayorista. Siete modelos muestran precios mayoristas de referencia verificados en USD, FCA Nansha. El resto se cotiza a solicitud. El precio final depende del acabado, la cantidad y el puerto de destino.",
     viewAll: "Ver todos los modelos",
     deliveryTitle: "Casos de entrega Geely",
     deliveryLead: "Las fotos propias de WOYO en sala cubren ahora la entrega de Galaxy Xingyao 6 y vistas de sala de Galaxy Xingyao 8.",
@@ -258,7 +262,7 @@ window.WOYO_I18N = {
     ctaLead: "Envíe la consulta por correo o WhatsApp. Precios, stock y condiciones se confirman después de la consulta.",
     openInquiry: "Abrir formulario",
     modelsTitle: "Catálogo de modelos Geely",
-    modelsLead: "Los nombres de modelo identifican vehículos para consulta mayorista. Las fotos de catálogo son fotografía de modelo, no fotos de entrega WOYO.",
+    modelsLead: "Los nombres de modelo identifican vehículos para consulta mayorista. Siete modelos muestran precios mayoristas de referencia verificados en USD, FCA Nansha. El resto se cotiza a solicitud. Las fotos de catálogo son fotografía de modelo, no fotos de entrega WOYO.",
     filterAll: "Todos",
     filterGeely: "Geely",
     filterGalaxy: "Galaxy",
@@ -336,7 +340,9 @@ window.WOYO_I18N = {
     angle_ex2: "Vista EX2 de biblioteca",
     angle_lifestyle: "Biblioteca lifestyle",
     angle_detail: "Detalle de biblioteca",
-    photoGap: "Las fotos de entrega WOYO están disponibles ahora solo para Galaxy Xingyao 6 y Galaxy Xingyao 8."
+    photoGap: "Las fotos de entrega WOYO están disponibles ahora solo para Galaxy Xingyao 6 y Galaxy Xingyao 8.",
+    priceOnRequest: "Precio a solicitud",
+    priceNote: "Precio mayorista de referencia. La cotización mayorista final depende del acabado, la cantidad y el puerto de destino."
   },
   ar: {
     dir: "rtl",
@@ -359,7 +365,7 @@ window.WOYO_I18N = {
     browseModels: "عرض الطرازات",
     heroPortNote: "صور نانشا والرصيف تُظهر ساحة تصدير متعددة العلامات في ميناء قوانغتشو. ليست ساحة خاصة بسيارات Geely فقط.",
     featuredTitle: "كتالوج الجملة",
-    featuredLead: "يمكن للوكلاء مراجعة صور الطرازات وإرسال استفسار جملة. الأسعار والمخزون وشروط الشحن تُؤكد فقط بعد الاستفسار.",
+    featuredLead: "يمكن للوكلاء مراجعة صور الطرازات وإرسال استفسار جملة. سبعة طرازات تعرض أسعار جملة مرجعية موثقة بالدولار الأمريكي وفق FCA Nansha. باقي الطرازات سعرها عند الطلب. السعر النهائي يعتمد على الفئة والكمية وميناء الوجهة.",
     viewAll: "كل الطرازات",
     deliveryTitle: "حالات تسليم Geely",
     deliveryLead: "صور WOYO الخاصة في صالة العرض تغطي حالياً تسليم Galaxy Xingyao 6 ولقطات صالة Galaxy Xingyao 8.",
@@ -371,7 +377,7 @@ window.WOYO_I18N = {
     ctaLead: "أرسل الاستفسار عبر البريد أو واتساب. الأسعار والمخزون وشروط الشحن تُؤكد بعد الاستفسار.",
     openInquiry: "فتح نموذج الاستفسار",
     modelsTitle: "كتالوج طرازات Geely",
-    modelsLead: "أسماء الطرازات تحدد المركبات المعروضة لاستفسار الجملة. صور الكتالوج تصوير للطراز وليست صور تسليم WOYO.",
+    modelsLead: "أسماء الطرازات تحدد المركبات المعروضة لاستفسار الجملة. سبعة طرازات تعرض أسعار جملة مرجعية موثقة بالدولار الأمريكي وفق FCA Nansha. باقي الطرازات سعرها عند الطلب. صور الكتالوج تصوير للطراز وليست صور تسليم WOYO.",
     filterAll: "الكل",
     filterGeely: "Geely",
     filterGalaxy: "Galaxy",
@@ -449,6 +455,8 @@ window.WOYO_I18N = {
     angle_ex2: "عرض EX2 من المكتبة",
     angle_lifestyle: "مكتبة لايف ستايل",
     angle_detail: "تفصيل من المكتبة",
-    photoGap: "صور تسليم WOYO متاحة حالياً فقط لـ Galaxy Xingyao 6 وGalaxy Xingyao 8."
+    photoGap: "صور تسليم WOYO متاحة حالياً فقط لـ Galaxy Xingyao 6 وGalaxy Xingyao 8.",
+    priceOnRequest: "السعر عند الطلب",
+    priceNote: "سعر جملة مرجعي. عرض سعر الجملة النهائي يعتمد على الفئة والكمية وميناء الوجهة."
   }
 };
