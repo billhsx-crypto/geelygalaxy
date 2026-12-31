@@ -2,6 +2,8 @@
   const LANG_KEY = "woyo-geely-lang";
   const INQUIRY_KEY = "woyo-geely-inquiries";
   const SEEN_KEY = "woyo-geely-inquiry-seen";
+  const EMAIL = "info@woyomotors.com";
+  const WA = "https://wa.me/8615396141688";
   const catalog = window.WOYO_CATALOG;
   const i18n = window.WOYO_I18N;
 
@@ -51,28 +53,31 @@
 
   function header() {
     const page = document.body.dataset.page;
+    const current = (name) => (page === name || (name === "models" && page === "model") ? 'aria-current="page"' : "");
     return `
       <header class="site-header">
         <div class="wrap header-row">
-          <a class="brand" href="index.html">
+          <a class="brand" href="/">
             <strong>WOYO</strong>
             <span data-i18n="brandSub">Geely export wholesale</span>
           </a>
           <button class="menu-btn" type="button" data-menu data-i18n="menu">Menu</button>
           <nav class="nav" data-nav>
-            <a href="index.html" data-i18n="navHome" ${page === "home" ? 'aria-current="page"' : ""}>Home</a>
-            <a href="models.html" data-i18n="navModels" ${page === "models" || page === "model" ? 'aria-current="page"' : ""}>Models</a>
-            <a href="delivery.html" data-i18n="navDelivery" ${page === "delivery" ? 'aria-current="page"' : ""}>Delivery cases</a>
-            <a href="process.html" data-i18n="navProcess" ${page === "process" ? 'aria-current="page"' : ""}>Process</a>
-            <a href="port.html" data-i18n="navPort" ${page === "port" ? 'aria-current="page"' : ""}>Port &amp; Logistics</a>
-            <a href="inquiry.html" data-i18n="navInquiry" ${page === "inquiry" ? 'aria-current="page"' : ""}>Inquiry</a>
+            <a href="/" data-i18n="navHome" ${current("home")}>Home</a>
+            <a href="/models.html" data-i18n="navModels" ${current("models")}>Models</a>
+            <a href="/delivery.html" data-i18n="navDelivery" ${current("delivery")}>Delivery cases</a>
+            <a href="/process.html" data-i18n="navProcess" ${current("process")}>Process</a>
+            <a href="/port.html" data-i18n="navPort" ${current("port")}>Port &amp; Logistics</a>
+            <a href="/about.html" data-i18n="navAbout" ${current("about")}>About</a>
+            <a href="/faq.html" data-i18n="navFaq" ${current("faq")}>FAQ</a>
+            <a href="/inquiry.html" data-i18n="navInquiry" ${current("inquiry")}>Inquiry</a>
             <div class="lang" role="group" aria-label="Language">
               <button type="button" data-lang="en">EN</button>
               <button type="button" data-lang="ru">RU</button>
               <button type="button" data-lang="es">ES</button>
               <button type="button" data-lang="ar">AR</button>
             </div>
-            <button class="gold-btn" type="button" data-open-inquiry data-i18n="inquire">Inquire</button>
+            <a class="gold-btn" href="/inquiry.html" data-i18n="inquire">Inquire</a>
           </nav>
         </div>
       </header>`;
@@ -81,11 +86,28 @@
   function footer() {
     return `
       <footer class="site-footer">
-        <div class="wrap">
-          <p><strong data-i18n="footerBrand">WOYO Motors</strong></p>
-          <p data-i18n="footerLegal"></p>
-          <p data-i18n="footerPhotos"></p>
-          <p><a href="port.html" data-i18n="navPort">Port &amp; Logistics</a></p>
+        <div class="wrap footer-grid">
+          <div>
+            <p><strong data-i18n="footerBrand">WOYO Motors</strong></p>
+            <p data-i18n="footerLegal"></p>
+            <p data-i18n="footerPhotos"></p>
+          </div>
+          <div>
+            <p><strong data-i18n="contactDirect">Direct contact</strong></p>
+            <p>Email: <a href="mailto:info@woyomotors.com">info@woyomotors.com</a></p>
+            <p>WhatsApp: <a href="https://wa.me/8615396141688" rel="noopener noreferrer">+86 153 9614 1688</a></p>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="/" data-i18n="navHome">Home</a>
+            <a href="/models.html" data-i18n="navModels">Models</a>
+            <a href="/about.html" data-i18n="navAbout">About</a>
+            <a href="/faq.html" data-i18n="navFaq">FAQ</a>
+            <a href="/inquiry.html" data-i18n="navInquiry">Inquiry</a>
+            <a href="/privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+            <a href="/process.html" data-i18n="navProcess">Process</a>
+            <a href="/port.html" data-i18n="navPort">Port &amp; Logistics</a>
+            <a href="/delivery.html" data-i18n="navDelivery">Delivery cases</a>
+          </nav>
         </div>
       </footer>`;
   }
@@ -98,10 +120,16 @@
         <label><span data-i18n="country">Country / market</span><input name="country" required></label>
         <label><span data-i18n="contact">Email or WhatsApp</span><input name="contact" required></label>
         <label class="full"><span data-i18n="modelsField">Models of interest</span><input name="models" required></label>
-        <label class="full"><span data-i18n="quantity">Quantity or mix</span><input name="quantity"></label>
+        <label><span data-i18n="quantity">Quantity or mix</span><input name="quantity"></label>
+        <label><span data-i18n="destination">Destination port</span><input name="destination"></label>
         <label class="full"><span data-i18n="message">Message</span><textarea name="message"></textarea></label>
-        <p class="fine full" data-i18n="ctaLead">The form stays in this browser and does not send email.</p>
-        <div class="full submit-row"><button class="gold-btn" type="submit" data-i18n="submit">Save inquiry in this browser</button></div>
+        <p class="fine full" data-i18n="ctaLead">Send the inquiry by email or WhatsApp. Prices, stock, and shipping terms are confirmed after inquiry.</p>
+        <div class="full inquiry-actions">
+          <button class="gold-btn" type="submit" data-action="email" data-i18n="submitEmail">Send by email</button>
+          <button class="ghost" type="button" data-action="whatsapp" data-i18n="submitWhatsApp">Send by WhatsApp</button>
+          <button class="ghost" type="button" data-action="copy" data-i18n="copyInquiry">Copy inquiry</button>
+          <button class="ghost" type="button" data-action="draft" data-i18n="saveDraft">Save draft on this device</button>
+        </div>
         <p class="form-msg" data-form-msg hidden></p>
       </form>`;
   }
@@ -124,26 +152,34 @@
   }
 
   function mountChrome() {
-    const headerHost = document.querySelector("[data-header]");
-    const footerHost = document.querySelector("[data-footer]");
-    if (headerHost) headerHost.outerHTML = header();
-    if (footerHost) footerHost.outerHTML = footer();
-    document.body.insertAdjacentHTML("beforeend", modal());
+    if (!document.querySelector(".site-header")) {
+      const headerHost = document.querySelector("[data-header]");
+      if (headerHost) headerHost.outerHTML = header();
+      else document.body.insertAdjacentHTML("afterbegin", header());
+    }
+    if (!document.querySelector(".site-footer")) {
+      const footerHost = document.querySelector("[data-footer]");
+      if (footerHost) footerHost.outerHTML = footer();
+      else document.body.insertAdjacentHTML("beforeend", footer());
+    }
+    if (!document.querySelector("[data-modal]")) {
+      document.body.insertAdjacentHTML("beforeend", modal());
+    }
   }
 
   function card(model) {
     return `
-      <article class="card">
-        <a href="model.html?slug=${encodeURIComponent(model.slug)}">
-          <img src="${model.card}" alt="${model.en}">
+      <article class="card" data-family="${model.family}">
+        <a href="/models/${encodeURIComponent(model.slug)}/">
+          <img src="/${model.card}" alt="${model.en} front three-quarter catalog photo">
         </a>
         <div class="card-body">
           <p class="meta">${familyLabel(model.family)}</p>
           <h3>${model.en}</h3>
           <p class="caption">${t("captionCatalog")}</p>
           <div class="card-actions">
-            <a class="ghost" href="model.html?slug=${encodeURIComponent(model.slug)}" data-i18n="viewModel">View model</a>
-            <button class="gold-btn" type="button" data-open-inquiry data-model="${model.en}" data-i18n="inquireModel">Inquire</button>
+            <a class="ghost" href="/models/${encodeURIComponent(model.slug)}/" data-i18n="viewModel">View model</a>
+            <a class="gold-btn" href="/inquiry.html?model=${encodeURIComponent(model.en)}" data-i18n="inquireModel">Inquire</a>
           </div>
         </div>
       </article>`;
@@ -175,67 +211,55 @@
     });
   }
 
-  function renderModel() {
+  function findModel(slug) {
+    return catalog.models.find((m) => m.slug === slug);
+  }
+
+  function renderLegacyModel() {
     const host = document.querySelector("[data-model-page]");
     if (!host) return;
     const slug = new URLSearchParams(location.search).get("slug");
-    const model = catalog.models.find((m) => m.slug === slug);
-    if (!model) {
-      host.innerHTML = `<p data-i18n="missingModel">${t("missingModel")}</p><p><a href="models.html">${t("backModels")}</a></p>`;
+    const model = findModel(slug);
+    if (model) {
+      location.replace("/models/" + encodeURIComponent(model.slug) + "/");
       return;
     }
-    document.title = model.en + " · WOYO Geely wholesale";
-    const hero = model.photos.find((p) => p.kind === "catalog" && p.angle === "front45") || model.photos[0];
-    host.innerHTML = `
-      <div class="model-hero">
-        <img src="${hero.src}" alt="${model.en}">
-        <div>
-          <p class="kicker">${familyLabel(model.family)}</p>
-          <h1>${model.en}</h1>
-          <p class="lead">${model.cn}</p>
-          <p class="banner">${captionFor(hero)}</p>
-          <p class="note">${t("photoGap")}</p>
-          <div class="hero-actions">
-            <button class="gold-btn" type="button" data-open-inquiry data-model="${model.en}">${t("inquireModel")}</button>
-            <a class="ghost" href="models.html">${t("backModels")}</a>
-          </div>
-        </div>
-      </div>
-      <h2 style="margin-top:36px">${t("gallery")}</h2>
-      <div class="gallery">
-        ${model.photos.map((p) => `
-          <figure>
-            <img src="${p.src}" alt="${model.en} ${t("angle_" + p.angle) || p.angle}">
-            <figcaption>${captionFor(p)}</figcaption>
-          </figure>`).join("")}
-      </div>`;
+    document.title = t("notFoundTitle") + " · WOYO Motors";
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.setAttribute("name", "robots");
+      document.head.appendChild(robots);
+    }
+    robots.setAttribute("content", "noindex,follow");
+    host.innerHTML = `<h1 data-i18n="notFoundTitle">${t("notFoundTitle")}</h1><p data-i18n="missingModel">${t("missingModel")}</p><p><a href="/models.html">${t("backModels")}</a></p>`;
   }
 
   function deliveryCases() {
     return [
-      { src: "images/delivery/xingyao6_handover_red_bow.jpg", title: "Galaxy Xingyao 6", caption: "captionXingyao6Bow" },
-      { src: "images/delivery/xingyao6_headlight_bow.jpg", title: "Galaxy Xingyao 6", caption: "captionXingyao6Lamp" },
-      { src: "images/delivery/xingyao6_showroom_rear.jpg", title: "Galaxy Xingyao 6", caption: "captionXingyao6Rear" },
-      { src: "images/delivery/xingyao8_showroom_front34.jpg", title: "Galaxy Xingyao 8", caption: "captionXingyao8" },
-      { src: "images/delivery/xingyao8_showroom_rear34.jpg", title: "Galaxy Xingyao 8", caption: "captionXingyao8" },
-      { src: "images/delivery/xingyao8_rear.jpg", title: "Galaxy Xingyao 8", caption: "captionXingyao8" },
-      { src: "images/delivery/xingyao8_charging.jpg", title: "Galaxy Xingyao 8", caption: "captionXingyao8" }
+      { src: "/images/delivery/xingyao6_handover_red_bow.jpg", title: "Galaxy Xingyao 6", caption: "captionXingyao6Bow" },
+      { src: "/images/delivery/xingyao6_headlight_bow.jpg", title: "Galaxy Xingyao 6", caption: "captionXingyao6Lamp" },
+      { src: "/images/delivery/xingyao6_showroom_rear.jpg", title: "Galaxy Xingyao 6", caption: "captionXingyao6Rear" },
+      { src: "/images/delivery/xingyao8_showroom_front34.jpg", title: "Galaxy Xingyao 8", caption: "captionXingyao8" },
+      { src: "/images/delivery/xingyao8_showroom_rear34.jpg", title: "Galaxy Xingyao 8", caption: "captionXingyao8" },
+      { src: "/images/delivery/xingyao8_rear.jpg", title: "Galaxy Xingyao 8", caption: "captionXingyao8" },
+      { src: "/images/delivery/xingyao8_charging.jpg", title: "Galaxy Xingyao 8", caption: "captionXingyao8" }
     ];
   }
 
   function logistics() {
     return [
-      { src: "images/port/nansha_jinyang_terminal.jpg", title: "Guangzhou Port Jinyang Terminal", caption: "captionPort" },
-      { src: "images/port/nansha_yard_aerial.jpg", title: "Nansha export yard aerial", caption: "captionPort" },
-      { src: "images/port/nansha_yard_aerial_close.jpg", title: "Nansha export yard close aerial", caption: "captionPort" },
-      { src: "images/port/nansha_roro_chang_fa_long.jpg", title: "Nansha / CHANG FA LONG berthing", caption: "captionPort" },
-      { src: "images/port/nansha_roro_loading_ramp.jpg", title: "Nansha Ro-Ro loading ramp", caption: "captionPort" },
-      { src: "images/port/nansha_yard_quay.jpg", title: "Nansha yard beside the berth", caption: "captionPort" },
-      { src: "images/delivery/nansha_carrier_line.jpg", title: "Nansha logistics · line of car carriers", caption: "captionCarrier" },
-      { src: "images/delivery/nansha_carriers_pair.jpg", title: "Nansha logistics · two car carriers", caption: "captionCarrier" },
-      { src: "images/delivery/nansha_carrier_side.jpg", title: "Nansha logistics · car carrier side", caption: "captionCarrier" },
-      { src: "images/delivery/nansha_carrier_rear.jpg", title: "Nansha logistics · car carrier rear", caption: "captionCarrier" },
-      { src: "images/delivery/nansha_carrier_street.jpg", title: "Nansha logistics · carriers on the street", caption: "captionCarrier" }
+      { src: "/images/port/nansha_jinyang_terminal.jpg", title: "Guangzhou Port Jinyang Terminal", caption: "captionPort" },
+      { src: "/images/port/nansha_yard_aerial.jpg", title: "Nansha export yard aerial", caption: "captionPort" },
+      { src: "/images/port/nansha_yard_aerial_close.jpg", title: "Nansha export yard close aerial", caption: "captionPort" },
+      { src: "/images/port/nansha_roro_chang_fa_long.jpg", title: "Nansha / CHANG FA LONG berthing", caption: "captionPort" },
+      { src: "/images/port/nansha_roro_loading_ramp.jpg", title: "Nansha Ro-Ro loading ramp", caption: "captionPort" },
+      { src: "/images/port/nansha_yard_quay.jpg", title: "Nansha yard beside the berth", caption: "captionPort" },
+      { src: "/images/delivery/nansha_carrier_line.jpg", title: "Nansha logistics · line of car carriers", caption: "captionCarrier" },
+      { src: "/images/delivery/nansha_carriers_pair.jpg", title: "Nansha logistics · two car carriers", caption: "captionCarrier" },
+      { src: "/images/delivery/nansha_carrier_side.jpg", title: "Nansha logistics · car carrier side", caption: "captionCarrier" },
+      { src: "/images/delivery/nansha_carrier_rear.jpg", title: "Nansha logistics · car carrier rear", caption: "captionCarrier" },
+      { src: "/images/delivery/nansha_carrier_street.jpg", title: "Nansha logistics · carriers on the street", caption: "captionCarrier" }
     ];
   }
 
@@ -276,6 +300,7 @@
         ${row.company ? escapeHtml(row.company) + "<br>" : ""}
         ${escapeHtml(row.models)}<br>
         ${row.quantity ? escapeHtml(row.quantity) + "<br>" : ""}
+        ${row.destination ? escapeHtml(row.destination) + "<br>" : ""}
         ${row.message ? escapeHtml(row.message) + "<br>" : ""}
         <span class="note">${escapeHtml(row.contact)} · ${escapeHtml(row.savedAt)}</span>
       </article>`).join("");
@@ -285,6 +310,69 @@
     return String(value || "").replace(/[&<>"']/g, (ch) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[ch]));
+  }
+
+  function formData(form) {
+    return Object.fromEntries(new FormData(form).entries());
+  }
+
+  function validateInquiry(data, msg) {
+    if (!data.name || !data.country || !data.contact || !data.models) {
+      msg.hidden = false;
+      msg.textContent = t("required");
+      return false;
+    }
+    return true;
+  }
+
+  function formatInquiry(data) {
+    return [
+      "WOYO Motors wholesale inquiry",
+      "Name: " + (data.name || ""),
+      "Company: " + (data.company || ""),
+      "Country / market: " + (data.country || ""),
+      "Contact: " + (data.contact || ""),
+      "Models of interest: " + (data.models || ""),
+      "Quantity or mix: " + (data.quantity || ""),
+      "Destination port: " + (data.destination || ""),
+      "Message: " + (data.message || "")
+    ].join("\n");
+  }
+
+  function mailtoHref(data) {
+    const subject = "WOYO Motors wholesale inquiry: " + (data.models || "catalog");
+    return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(formatInquiry(data));
+  }
+
+  function whatsappHref(data) {
+    return WA + "?text=" + encodeURIComponent(formatInquiry(data));
+  }
+
+  function showMsg(form, text) {
+    const msg = form.querySelector("[data-form-msg]");
+    msg.hidden = false;
+    msg.textContent = text;
+  }
+
+  async function copyInquiry(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+
+  function prefillInquiryForms() {
+    const model = new URLSearchParams(location.search).get("model");
+    if (!model) return;
+    document.querySelectorAll('input[name="models"]').forEach((field) => {
+      if (!field.value) field.value = model;
+    });
   }
 
   let inquirySeen = false;
@@ -310,8 +398,36 @@
 
   function closeInquiry() {
     const modalEl = document.querySelector("[data-modal]");
-    if (modalEl.classList.contains("open")) markInquirySeen();
-    modalEl.classList.remove("open");
+    if (modalEl && modalEl.classList.contains("open")) markInquirySeen();
+    if (modalEl) modalEl.classList.remove("open");
+  }
+
+  function handleInquiryAction(form, action) {
+    const data = formData(form);
+    const msg = form.querySelector("[data-form-msg]");
+    if (action !== "draft" && !validateInquiry(data, msg)) return;
+    if (action === "email") {
+      window.location.href = mailtoHref(data);
+      showMsg(form, t("emailOpened"));
+      return;
+    }
+    if (action === "whatsapp") {
+      window.open(whatsappHref(data), "_blank", "noopener");
+      showMsg(form, t("whatsappOpened"));
+      return;
+    }
+    if (action === "copy") {
+      copyInquiry(formatInquiry(data)).then(() => showMsg(form, t("copied"))).catch(() => showMsg(form, t("copyFailed")));
+      return;
+    }
+    if (action === "draft") {
+      if (!validateInquiry(data, msg)) return;
+      const rows = savedInquiries();
+      rows.unshift({ ...data, savedAt: new Date().toISOString() });
+      localStorage.setItem(INQUIRY_KEY, JSON.stringify(rows));
+      showMsg(form, t("draftSaved"));
+      renderSaved();
+    }
   }
 
   function bindForms() {
@@ -320,21 +436,12 @@
       form.dataset.bound = "1";
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const data = Object.fromEntries(new FormData(form).entries());
-        const msg = form.querySelector("[data-form-msg]");
-        if (!data.name || !data.country || !data.contact || !data.models) {
-          msg.hidden = false;
-          msg.textContent = t("required");
-          return;
-        }
-        const rows = savedInquiries();
-        rows.unshift({ ...data, savedAt: new Date().toISOString() });
-        localStorage.setItem(INQUIRY_KEY, JSON.stringify(rows));
-        msg.hidden = false;
-        msg.textContent = t("saved");
-        form.reset();
-        renderSaved();
-        sessionStorage.setItem(SEEN_KEY, "1");
+        handleInquiryAction(form, "email");
+      });
+      form.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-action]");
+        if (!btn || btn.getAttribute("type") === "submit") return;
+        handleInquiryAction(form, btn.dataset.action);
       });
     });
   }
@@ -343,17 +450,17 @@
     const page = document.body.dataset.page;
     if (page === "home") renderHome();
     if (page === "models") renderModels();
-    if (page === "model") renderModel();
+    if (page === "model" && document.querySelector("[data-model-page]")) renderLegacyModel();
     if (page === "delivery") renderDelivery();
     if (page === "inquiry") {
       const host = document.querySelector("[data-inquiry-page]");
-      if (host && !host.dataset.ready) {
+      if (host && !host.querySelector("[data-inquiry-form]")) {
         host.innerHTML = inquiryForm("page");
-        host.dataset.ready = "1";
-        bindForms();
       }
+      bindForms();
       renderSaved();
     }
+    prefillInquiryForms();
     applyI18n();
   }
 

@@ -79,6 +79,14 @@ button, input, select, textarea { font: inherit; }
   font-weight: 700;
   letter-spacing: 0.04em;
 }
+a.gold-btn, a.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+a.gold-btn { color: #14110b; }
+a.gold-btn:hover { color: #14110b; }
 .ghost { padding: 10px 16px; }
 .menu-btn { display: none; padding: 8px 10px; }
 
@@ -288,9 +296,50 @@ textarea { min-height: 120px; resize: vertical; }
   font-size: 0.88rem;
 }
 .site-footer strong { color: var(--gold-2); }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  gap: 24px;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.model-link-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 16px;
+  padding: 0;
+  margin: 18px 0 0;
+  list-style: none;
+}
+.contact-panel, .faq-list, .prose {
+  display: grid;
+  gap: 14px;
+}
+.faq-item, .contact-panel {
+  border: 1px solid var(--line);
+  background: var(--bg-3);
+  padding: 16px;
+}
+.faq-item h2 { font-size: 1.2rem; margin-bottom: 8px; }
+.inquiry-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.inquiry-actions .ghost, .inquiry-actions .gold-btn { min-height: 42px; }
+.related-grid { margin-top: 12px; }
+.prose p, .prose li { color: var(--muted); }
+.prose h2 { margin-top: 8px; }
 
 @media (max-width: 980px) {
-  .grid, .wall, .steps, .port-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid, .wall, .steps, .port-grid, .footer-grid, .model-link-list { grid-template-columns: repeat(2, 1fr); }
   .poster { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 8px; padding: 8px; }
   .poster .main { grid-column: 1 / -1; grid-row: auto; }
   .poster figure { min-height: 0; border: 1px solid var(--line); }
@@ -309,7 +358,7 @@ textarea { min-height: 120px; resize: vertical; }
   .header-row { position: relative; }
 }
 @media (max-width: 640px) {
-  .grid, .wall, .steps, .port-grid, .gallery { grid-template-columns: 1fr; }
+  .grid, .wall, .steps, .port-grid, .gallery, .footer-grid, .model-link-list { grid-template-columns: 1fr; }
   .poster { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 8px; padding: 8px; }
   .poster .main { grid-column: 1 / -1; }
   .poster figure { min-height: 0; border: 1px solid var(--line); }

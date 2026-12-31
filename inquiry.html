@@ -4,26 +4,115 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wholesale inquiry · WOYO Motors</title>
-  <meta name="description" content="WOYO Motors Geely wholesale inquiry form. The form stays in the browser and does not send email.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon.ico" sizes="16x16">
-  <link rel="stylesheet" href="css/site.css?v=20261227-port">
+  <meta name="description" content="Send a WOYO Motors Geely, Galaxy, or Maple wholesale inquiry by email to info@woyomotors.com or WhatsApp +86 153 9614 1688.">
+  <link rel="canonical" href="https://geelygalaxy.com.cn/inquiry.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WOYO Motors">
+  <meta property="og:title" content="Wholesale inquiry · WOYO Motors">
+  <meta property="og:description" content="Send a WOYO Motors Geely, Galaxy, or Maple wholesale inquiry by email to info@woyomotors.com or WhatsApp +86 153 9614 1688.">
+  <meta property="og:url" content="https://geelygalaxy.com.cn/inquiry.html">
+  <meta property="og:image" content="https://geelygalaxy.com.cn/images/models/coolray_front45.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wholesale inquiry · WOYO Motors">
+  <meta name="twitter:description" content="Send a WOYO Motors Geely, Galaxy, or Maple wholesale inquiry by email to info@woyomotors.com or WhatsApp +86 153 9614 1688.">
+  <meta name="twitter:image" content="https://geelygalaxy.com.cn/images/models/coolray_front45.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <link rel="stylesheet" href="/css/site.css?v=20261231-seo">
 </head>
 <body data-page="inquiry">
-  <div data-header></div>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">
+        <strong>WOYO</strong>
+        <span data-i18n="brandSub">Geely export wholesale</span>
+      </a>
+      <button class="menu-btn" type="button" data-menu data-i18n="menu">Menu</button>
+      <nav class="nav" data-nav>
+        <a href="/" data-i18n="navHome">Home</a>
+        <a href="/models.html" data-i18n="navModels">Models</a>
+        <a href="/delivery.html" data-i18n="navDelivery">Delivery cases</a>
+        <a href="/process.html" data-i18n="navProcess">Process</a>
+        <a href="/port.html" data-i18n="navPort">Port &amp; Logistics</a>
+        <a href="/about.html" data-i18n="navAbout">About</a>
+        <a href="/faq.html" data-i18n="navFaq">FAQ</a>
+        <a href="/inquiry.html" data-i18n="navInquiry" aria-current="page">Inquiry</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ru">RU</button>
+          <button type="button" data-lang="es">ES</button>
+          <button type="button" data-lang="ar">AR</button>
+        </div>
+        <a class="gold-btn" href="/inquiry.html" data-i18n="inquire">Inquire</a>
+      </nav>
+    </div>
+  </header>
   <main class="section">
     <div class="wrap">
       <p class="kicker">WOYO Motors</p>
       <h1 data-i18n="inquiryPageTitle">Wholesale inquiry</h1>
-      <p class="lead" data-i18n="inquiryPageLead">Fill in the form below. It stays in this browser and does not send email.</p>
-      <div data-inquiry-page></div>
-      <h2 style="margin-top:36px" data-i18n="savedTitle">Inquiries saved on this device</h2>
+      <p class="lead" data-i18n="inquiryPageLead">Fill in the form, then send it by email or WhatsApp. You can also copy the formatted inquiry. Direct contact: info@woyomotors.com or +86 153 9614 1688.</p>
+      <div class="contact-panel">
+        <p><strong data-i18n="contactDirect">Direct contact</strong></p>
+        <p>Email: <a href="mailto:info@woyomotors.com">info@woyomotors.com</a></p>
+        <p>WhatsApp: <a href="https://wa.me/8615396141688" rel="noopener noreferrer">+86 153 9614 1688</a></p>
+        <p class="note">See the <a href="/privacy.html">Privacy Policy</a> for how inquiry details are handled.</p>
+      </div>
+      <div data-inquiry-page>
+        <form class="inquiry" data-inquiry-form="page">
+          <label><span data-i18n="name">Name</span><input name="name" required></label>
+          <label><span data-i18n="company">Company</span><input name="company"></label>
+          <label><span data-i18n="country">Country / market</span><input name="country" required></label>
+          <label><span data-i18n="contact">Email or WhatsApp</span><input name="contact" required></label>
+          <label class="full"><span data-i18n="modelsField">Models of interest</span><input name="models" required></label>
+          <label><span data-i18n="quantity">Quantity or mix</span><input name="quantity"></label>
+          <label><span data-i18n="destination">Destination port</span><input name="destination"></label>
+          <label class="full"><span data-i18n="message">Message</span><textarea name="message"></textarea></label>
+          <p class="fine full" data-i18n="ctaLead">Send the inquiry by email or WhatsApp. Prices, stock, and shipping terms are confirmed after inquiry.</p>
+          <div class="full inquiry-actions">
+            <button class="gold-btn" type="submit" data-action="email" data-i18n="submitEmail">Send by email</button>
+            <button class="ghost" type="button" data-action="whatsapp" data-i18n="submitWhatsApp">Send by WhatsApp</button>
+            <button class="ghost" type="button" data-action="copy" data-i18n="copyInquiry">Copy inquiry</button>
+            <button class="ghost" type="button" data-action="draft" data-i18n="saveDraft">Save draft on this device</button>
+          </div>
+          <p class="form-msg" data-form-msg hidden></p>
+        </form>
+        <noscript>
+          <p>JavaScript is optional. Email <a href="mailto:info@woyomotors.com">info@woyomotors.com</a> or WhatsApp <a href="https://wa.me/8615396141688">+86 153 9614 1688</a> with the models, quantity, destination port, and your contact details.</p>
+        </noscript>
+      </div>
+      <h2 style="margin-top:36px" data-i18n="savedTitle">Optional drafts saved on this device</h2>
+      <p class="note">Draft saving is optional and is stored only on this device. Use email or WhatsApp to send the inquiry.</p>
       <div class="saved-list" data-saved></div>
     </div>
   </main>
-  <div data-footer></div>
-  <script src="js/catalog.js"></script>
-  <script src="js/i18n.js?v=20261227-port"></script>
-  <script src="js/site.js?v=20261227-port"></script>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p><strong data-i18n="footerBrand">WOYO Motors</strong></p>
+        <p data-i18n="footerLegal">WOYO Motors is an independent exporter. This website is not the official Geely website and does not use Geely logos. Geely, Galaxy, Maple, and model names are used only to identify vehicles offered for wholesale inquiry.</p>
+        <p data-i18n="footerPhotos">Autohome and official-gallery photos keep their watermarks. Nansha yard photos are mixed-brand and are not labeled as Geely-only lots.</p>
+      </div>
+      <div>
+        <p><strong data-i18n="contactDirect">Direct contact</strong></p>
+        <p>Email: <a href="mailto:info@woyomotors.com">info@woyomotors.com</a></p>
+        <p>WhatsApp: <a href="https://wa.me/8615396141688" rel="noopener noreferrer">+86 153 9614 1688</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/" data-i18n="navHome">Home</a>
+        <a href="/models.html" data-i18n="navModels">Models</a>
+        <a href="/about.html" data-i18n="navAbout">About</a>
+        <a href="/faq.html" data-i18n="navFaq">FAQ</a>
+        <a href="/inquiry.html" data-i18n="navInquiry">Inquiry</a>
+        <a href="/privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+        <a href="/process.html" data-i18n="navProcess">Process</a>
+        <a href="/port.html" data-i18n="navPort">Port &amp; Logistics</a>
+        <a href="/delivery.html" data-i18n="navDelivery">Delivery cases</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/js/catalog.js"></script>
+  <script src="/js/i18n.js?v=20261231-seo"></script>
+  <script src="/js/site.js?v=20261231-seo"></script>
 </body>
 </html>

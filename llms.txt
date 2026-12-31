@@ -1,0 +1,67 @@
+# WOYO Motors
+
+> Independent China vehicle export wholesaler for Geely, Galaxy, and Maple models. This website is not Geely's official website.
+
+WOYO Motors publishes a dealer catalog of Geely, Galaxy, and Maple models for overseas wholesale buyers. Prices, stock, configuration, and shipping terms are confirmed only after inquiry. Catalog photos are model photography, not WOYO delivery photos. WOYO-own showroom delivery photos currently cover Galaxy Xingyao 6 and Galaxy Xingyao 8 only. Port photos show a mixed-brand export yard at Guangzhou Port / Nansha Jinyang Terminal, including vessel CHANG FA LONG; they are not a Geely-only lot.
+
+## Contact
+
+- Email: info@woyomotors.com
+- WhatsApp: +86 153 9614 1688 (https://wa.me/8615396141688)
+- Inquiry page: https://geelygalaxy.com.cn/inquiry.html
+
+## Key pages
+
+- Home: https://geelygalaxy.com.cn/
+- Model catalog: https://geelygalaxy.com.cn/models.html
+- About: https://geelygalaxy.com.cn/about.html
+- FAQ: https://geelygalaxy.com.cn/faq.html
+- Wholesale process: https://geelygalaxy.com.cn/process.html
+- Port and logistics: https://geelygalaxy.com.cn/port.html
+- Delivery cases: https://geelygalaxy.com.cn/delivery.html
+- Privacy policy: https://geelygalaxy.com.cn/privacy.html
+- Inquiry: https://geelygalaxy.com.cn/inquiry.html
+
+## Export workflow
+
+1. Inquiry: share models, destination market, quantity, destination port, and contact details by email or WhatsApp.
+2. Model confirmation: WOYO reviews the requested Geely, Galaxy, or Maple models and confirms configuration with the dealer.
+3. Export preparation: vehicles and documents are prepared for export after the dealer confirms the inquiry.
+4. Port loading: loading uses the Guangzhou Port / Nansha mixed-brand export yard and ro-ro chain shown on this site.
+5. Handover record: where WOYO has showroom handover photos, they are shown as delivery cases. Other models currently have catalog photography only.
+
+## Model catalog
+
+- [Emgrand (帝豪, Geely)](https://geelygalaxy.com.cn/models/emgrand/)
+- [Boyue (博越, Geely)](https://geelygalaxy.com.cn/models/boyue/)
+- [Coolray (缤越, Geely)](https://geelygalaxy.com.cn/models/coolray/)
+- [ICON (ICON, Geely)](https://geelygalaxy.com.cn/models/icon/)
+- [Preface (星瑞, Geely)](https://geelygalaxy.com.cn/models/xingrui/)
+- [Monjaro / Xingyue L (星越L, Geely)](https://geelygalaxy.com.cn/models/xingyue_l/)
+- [Starray / Boyue L (博越L, Geely)](https://geelygalaxy.com.cn/models/boyue_l/)
+- [Panda Mini (熊猫, Geely)](https://geelygalaxy.com.cn/models/panda/)
+- [Okavango / Haoyue L (豪越L, Geely)](https://geelygalaxy.com.cn/models/haoyue_l/)
+- [Galaxy M9 (银河M9, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_m9/)
+- [Galaxy E8 (银河E8, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_e8/)
+- [Xingrui L PLUS (星瑞L PLUS, Geely)](https://geelygalaxy.com.cn/models/xingrui_l_plus/)
+- [Galaxy E5 / EX5 (银河E5, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_e5/)
+- [Xingyuan (星愿, Geely)](https://geelygalaxy.com.cn/models/xingyuan/)
+- [Galaxy Starship 7 (银河星舰7, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_starship_7/)
+- [Cowboy (牛仔, Geely)](https://geelygalaxy.com.cn/models/cowboy/)
+- [Galaxy Xingyao 8 / Starshine 8 (银河星耀8, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_xingyao_8/)
+- [Galaxy Battleship 700 (银河战舰700, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_battleship_700/)
+- [Galaxy A7 EM (银河A7 EM, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_a7_em/)
+- [Maple Blue Balloon (睿蓝蓝气球, Maple)](https://geelygalaxy.com.cn/models/maple_blue_balloon/)
+- [Galaxy Xingyao 6 / Starshine 6 (银河星耀6, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_xingyao_6/)
+- [Galaxy Xingyao 7 / Starshine 7 (银河星耀7, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_xingyao_7/)
+- [Galaxy V900 (银河V900, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_v900/)
+- [Galaxy M7 (银河M7, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_m7/)
+- [Emgrand Methanol (帝豪甲醇, Geely)](https://geelygalaxy.com.cn/models/emgrand_methanol/)
+- [Boyue REV (博越REV, Geely)](https://geelygalaxy.com.cn/models/boyue_rev/)
+- [Galaxy TT (银河TT, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_tt/)
+- [Galaxy A7 EV (银河A7 EV, Galaxy)](https://geelygalaxy.com.cn/models/galaxy_a7_ev/)
+
+## Optional
+
+- Sitemap: https://geelygalaxy.com.cn/sitemap.xml
+- Robots: https://geelygalaxy.com.cn/robots.txt
