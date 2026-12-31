@@ -194,6 +194,80 @@ async function main() {
     if (!llms.includes("/models/" + model.slug + "/")) fail(errors, "llms.txt missing " + model.slug);
   }
 
+  const expectedPrices = {
+    boyue_l: { min: 15700, max: 15700, label: "$15,700 FCA Nansha", amount: "$15,700" },
+    coolray: { min: 9700, max: 11000, label: "$9,700 – $11,000 FCA Nansha", amount: "$9,700 – $11,000" },
+    xingyue_l: { min: 17000, max: 18800, label: "$17,000 – $18,800 FCA Nansha", amount: "$17,000 – $18,800" },
+    galaxy_e5: { min: 16000, max: 16700, label: "$16,000 – $16,700 FCA Nansha", amount: "$16,000 – $16,700" },
+    xingyuan: { min: 11100, max: 12000, label: "$11,100 – $12,000 FCA Nansha", amount: "$11,100 – $12,000" },
+    galaxy_starship_7: { min: 15000, max: 17000, label: "$15,000 – $17,000 FCA Nansha", amount: "$15,000 – $17,000" },
+    haoyue_l: { min: 10200, max: 10200, label: "$10,200 FCA Nansha", amount: "$10,200" }
+  };
+  const pricedSlugs = Object.keys(expectedPrices);
+  const pricedModels = catalog.models.filter((model) => Number.isFinite(model.priceMin) && Number.isFinite(model.priceMax));
+  if (pricedModels.length !== 7) fail(errors, "Expected 7 priced models, found " + pricedModels.length);
+  for (const model of catalog.models) {
+    const expected = expectedPrices[model.slug];
+    const html = fs.readFileSync(path.join(ROOT, "models", model.slug, "index.html"), "utf8");
+    const jsonBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((block) => JSON.parse(block[1]));
+    const product = jsonBlocks.find((block) => block["@type"] === "Product");
+    if (expected) {
+      if (model.priceMin !== expected.min || model.priceMax !== expected.max) {
+        fail(errors, model.slug + " catalog price mismatch");
+      }
+      if (model.priceCurrency !== "USD" || model.priceTerm !== "FCA Nansha") {
+        fail(errors, model.slug + " catalog currency/term mismatch");
+      }
+      if (!html.includes(expected.amount)) fail(errors, model.slug + " page missing display price " + expected.amount);
+      if (!html.includes("USD · FCA Nansha")) fail(errors, model.slug + " page missing USD · FCA Nansha");
+      if (!html.includes("Final wholesale quote depends on trim, quantity, and destination port.")) {
+        fail(errors, model.slug + " page missing quote disclaimer");
+      }
+      const description = extract(html, /<meta name="description" content="([^"]+)">/) || "";
+      if (!description.includes("USD FCA Nansha")) fail(errors, model.slug + " meta description missing FCA Nansha USD price");
+      if (!llms.includes(model.en) || !llms.includes("FCA Nansha")) fail(errors, "llms.txt missing priced model " + model.slug);
+      if (!product || !product.offers) fail(errors, model.slug + " Product JSON-LD missing offers");
+      else if (expected.min === expected.max) {
+        if (product.offers["@type"] !== "Offer") fail(errors, model.slug + " expected Offer JSON-LD");
+        if (product.offers.priceCurrency !== "USD") fail(errors, model.slug + " Offer priceCurrency mismatch");
+        if (String(product.offers.price) !== String(expected.min)) fail(errors, model.slug + " Offer price mismatch");
+        if (product.offers.url !== SITE + "/models/" + model.slug + "/") fail(errors, model.slug + " Offer url mismatch");
+      } else {
+        if (product.offers["@type"] !== "AggregateOffer") fail(errors, model.slug + " expected AggregateOffer JSON-LD");
+        if (product.offers.priceCurrency !== "USD") fail(errors, model.slug + " AggregateOffer priceCurrency mismatch");
+        if (String(product.offers.lowPrice) !== String(expected.min)) fail(errors, model.slug + " AggregateOffer lowPrice mismatch");
+        if (String(product.offers.highPrice) !== String(expected.max)) fail(errors, model.slug + " AggregateOffer highPrice mismatch");
+        if (product.offers.url !== SITE + "/models/" + model.slug + "/") fail(errors, model.slug + " AggregateOffer url mismatch");
+      }
+    } else {
+      if (model.priceMin != null || model.priceMax != null || model.priceCurrency != null || model.priceTerm != null) {
+        fail(errors, model.slug + " should not have a numeric wholesale price");
+      }
+      if (!html.includes("Price on request")) fail(errors, model.slug + " page missing Price on request");
+      if (product && product.offers) fail(errors, model.slug + " unpriced Product JSON-LD should not include offers");
+      if (/"price"\s*:/.test(html) || /"lowPrice"\s*:/.test(html) || /"highPrice"\s*:/.test(html)) {
+        fail(errors, model.slug + " unpriced page contains offer price fields");
+      }
+    }
+  }
+  for (const slug of pricedSlugs) {
+    if (!catalog.models.some((model) => model.slug === slug)) fail(errors, "Missing priced catalog model " + slug);
+  }
+  if (!llms.includes("The other 21 catalog models are priced on request.")) {
+    fail(errors, "llms.txt missing note that 21 models are priced on request");
+  }
+  const indexHtmlForPrices = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const modelsHtmlForPrices = fs.readFileSync(path.join(ROOT, "models.html"), "utf8");
+  for (const [slug, expected] of Object.entries(expectedPrices)) {
+    if (!modelsHtmlForPrices.includes(expected.label)) fail(errors, "models.html missing " + expected.label);
+    if (["coolray", "xingyue_l", "boyue_l", "galaxy_e5", "xingyuan"].includes(slug) && !indexHtmlForPrices.includes(expected.label)) {
+      fail(errors, "index.html featured cards missing " + expected.label);
+    }
+  }
+  if (!indexHtmlForPrices.includes("Price on request") || !modelsHtmlForPrices.includes("Price on request")) {
+    fail(errors, "catalog cards missing Price on request");
+  }
+
   for (const file of files.filter((item) => item.endsWith(".html"))) {
     const html = fs.readFileSync(file, "utf8");
     const hrefs = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]);

@@ -23,6 +23,28 @@
     return t("familyGeely");
   }
 
+  function hasPrice(model) {
+    return Number.isFinite(model.priceMin) && Number.isFinite(model.priceMax);
+  }
+
+  function formatUsd(amount) {
+    return "$" + Number(amount).toLocaleString("en-US");
+  }
+
+  function priceLabel(model) {
+    if (!hasPrice(model)) return t("priceOnRequest");
+    const term = model.priceTerm || "FCA Nansha";
+    if (model.priceMin === model.priceMax) return formatUsd(model.priceMin) + " " + term;
+    return formatUsd(model.priceMin) + " – " + formatUsd(model.priceMax) + " " + term;
+  }
+
+  function cardPriceHtml(model) {
+    if (!hasPrice(model)) {
+      return `<p class="card-price" data-i18n="priceOnRequest">${t("priceOnRequest")}</p>`;
+    }
+    return `<p class="card-price">${priceLabel(model)}</p>`;
+  }
+
   function captionFor(photo) {
     if (photo.kind === "joycar" && photo.angle === "ex2") return t("captionJoycarEx2");
     if (photo.kind === "joycar") return t("captionJoycar");
@@ -176,6 +198,7 @@
         <div class="card-body">
           <p class="meta">${familyLabel(model.family)}</p>
           <h3>${model.en}</h3>
+          ${cardPriceHtml(model)}
           <p class="caption">${t("captionCatalog")}</p>
           <div class="card-actions">
             <a class="ghost" href="/models/${encodeURIComponent(model.slug)}/" data-i18n="viewModel">View model</a>

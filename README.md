@@ -11,7 +11,7 @@ This is an independent exporter website. It is not Geely's official website.
 
 ## SEO / GEO build
 
-Static model pages, `sitemap.xml`, and `llms.txt` are generated from `js/catalog.js`:
+Static model pages, `sitemap.xml`, and `llms.txt` are generated from `js/catalog.js`. Verified wholesale reference prices for seven models are stored on those catalog records as `priceMin`, `priceMax`, `priceCurrency` (`USD`), and `priceTerm` (`FCA Nansha`). Other models keep those fields `null` and display as price on request.
 
 ```bash
 node scripts/generate-seo.js
